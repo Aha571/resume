@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Abdul Ahad Khan - Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f0f2f5;
+      color: #333;
+      padding: 40px;
+    }
+
+    .resume {
+      background: #fff;
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 2.2em;
+      color: #2c3e50;
+    }
+
+    h2 {
+      margin-top: 30px;
+      font-size: 1.5em;
+      color: #34495e;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+
+    .title {
+      color: #3498db;
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    .contact p {
+      margin: 6px 0;
+      font-size: 0.95em;
+    }
+
+    .section {
+      margin-top: 20px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .skill {
+      background-color: #e3f2fd;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      color: #1565c0;
+    }
+
+    .experience, .education {
+      margin-top: 15px;
+    }
+
+    .job, .edu {
+      margin-bottom: 15px;
+    }
+
+    .job strong, .edu strong {
+      color: #2c3e50;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #555;
+    }
+
+    .emoji {
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="resume" id="resume">
+  <!-- Resume content will be injected by JS -->
+</div>
+
+<script>
+  const resumeData = {
+    name: "Abdul Ahad Khan",
+    title: "Full Stack Web Developer",
+    contact: {
+      email: "Ahadi062005@gmail.com",
+      phone: "9515517905",
+      address: "Avlon"
+    },
+    summary: "I am a motivated and detail-oriented professional with a strong passion for technology, problem-solving, and continuous learning. With a foundation rooted in curiosity and creativity, I bring a versatile skill set that blends technical knowledge with a people-first mindset. My approach to work is defined by a commitment to quality, adaptability in the face of challenges, and a genuine enthusiasm for innovation.",
+    skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB"],
+    experience: [
+      {
+        company: "Tech Solutions Inc.",
+        role: "Frontend Developer",
+        period: "2025 - Present",
+        description: "Leading a team of developers to build scalable web applications."
+      },
+      {
+        company: "WebWorks",
+        role: "Backend Developer",
+        period: "2022 - 2024",
+        description: "Developed responsive UI components and improved site performance."
+      }
+    ],
+    education: [
+      {
+        degree: "B.E in Computer Science",
+        school: "Lords Institute of Engineering and Technology",
+        year: "2023 - 2027"
+      }
+    ]
+  };
+
+  function renderResume(data) {
+    const resume = document.getElementById('resume');
+    resume.innerHTML = `
+      <h1>${data.name}</h1>
+      <p class="title">${data.title}</p>
+      <div class="contact">
+        <p>📧 <span class="label">Email:</span> ${data.contact.email}</p>
+        <p>📞 <span class="label">Phone:</span> ${data.contact.phone}</p>
+        <p>📍 <span class="label">Address:</span> ${data.contact.address}</p>
+      </div>
+
+      <div class="section">
+        <h2>📝 Summary</h2>
+        <p>${data.summary}</p>
+      </div>
+
+      <div class="section">
+        <h2>💡 Skills</h2>
+        <div class="skills-list">
+          ${data.skills.map(skill => `<span class="skill">${skill}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>💼 Experience</h2>
+        <div class="experience">
+          ${data.experience.map(job => `
+            <div class="job">
+              <strong>${job.role}</strong> at ${job.company} <br>
+              <small>${job.period}</small>
+              <p>${job.description}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>🎓 Education</h2>
+        <div class="education">
+          ${data.education.map(edu => `
+            <div class="edu">
+              <strong>${edu.degree}</strong><br>
+              ${edu.school}<br>
+              <small>${edu.year}</small>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  renderResume(resumeData);
+</script>
+
+</body>
+</html>
